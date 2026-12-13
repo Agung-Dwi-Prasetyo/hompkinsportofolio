@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Interaktif</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigasi Cepat (Buat yang buka lewat HP atau buru-buru) -->
+  <nav id="quick-nav">
+    <button type="button" data-target="about">About</button>
+    <button type="button" data-target="project1">Kenal Lebih</button>
+    <button type="button" data-target="project2">Lab Promed</button>
+    <button type="button" data-target="project3">Project 3</button>
+    <button type="button" data-target="activity">Aktivitas</button>
+    <button type="button" data-target="contact">Kontak</button>
+  </nav>
+
+  <!-- Area Game -->
+  <main id="game-container">
+    <div id="map">
+      <!-- Karakter -->
+      <div id="player" class="front"></div>
+
+      <!-- Kiri Atas: About -->
+      <div class="interactable-zone zone-about" data-target="about">
+        <span class="prompt">[E] / Klik<br>About Me</span>
+      </div>
+
+      <!-- Tengah Atas: Project 1 (Kenal Lebih - WebAR) -->
+      <div class="interactable-zone zone-project1" data-target="project1">
+        <span class="prompt">[E] / Klik<br>Kenal Lebih (AR)</span>
+      </div>
+
+      <!-- Kanan Tengah Atas: Project 2 (Lab Promed) -->
+      <div class="interactable-zone zone-project2" data-target="project2">
+        <span class="prompt">[E] / Klik<br>Lab Promed</span>
+      </div>
+
+      <!-- Kanan Atas: Project 3 -->
+      <div class="interactable-zone zone-project3" data-target="project3">
+        <span class="prompt">[E] / Klik<br>Project 3</span>
+      </div>
+
+      <!-- Tengah: 4 Patung Medsos -->
+      <div class="interactable-zone zone-statue-1" data-target="github">
+        <span class="prompt">[E] GitHub</span>
+      </div>
+      <div class="interactable-zone zone-statue-2" data-target="linkedin">
+        <span class="prompt">[E] LinkedIn</span>
+      </div>
+      <div class="interactable-zone zone-statue-3" data-target="instagram">
+        <span class="prompt">[E] Instagram</span>
+      </div>
+      <div class="interactable-zone zone-statue-4" data-target="behance">
+        <span class="prompt">[E] Portfolio Lain</span>
+      </div>
+
+      <!-- Kiri Bawah: Aktivitas -->
+      <div class="interactable-zone zone-activity" data-target="activity">
+        <span class="prompt">[E] / Klik<br>Aktivitas</span>
+      </div>
+
+      <!-- Kanan Bawah: Kontak -->
+      <div class="interactable-zone zone-contact" data-target="contact">
+        <span class="prompt">[E] / Klik<br>Kontak</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Petunjuk Kontrol -->
+  <div id="controls-hint">
+    <strong>WASD / Panah:</strong> Jalan &nbsp;|&nbsp;
+    <strong>E / Spasi / Klik:</strong> Buka &nbsp;|&nbsp;
+    <strong>Esc:</strong> Tutup
+  </div>
+
+  <!-- Popup Modal -->
+  <div id="modal" class="hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button id="close-modal" type="button" aria-label="Tutup">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
