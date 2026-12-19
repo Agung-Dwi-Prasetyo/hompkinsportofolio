@@ -5,293 +5,453 @@
 }
 
 body {
-  background: #1a1817;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #000b1e;
+  color: #f0f6ff;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   overflow: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   height: 100vh;
-  color: #3b2314;
+  user-select: none;
 }
 
-/* Navigasi Cepat di Pojok Kanan Atas */
-#quick-nav {
-  position: fixed;
-  top: 14px;
-  right: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  z-index: 50;
-}
-
-#quick-nav button {
-  background: #f7e6c4;
-  color: #3b2314;
-  border: 2px solid #583318;
-  padding: 6px 10px;
-  font-size: 12px;
-  font-weight: 700;
-  border-radius: 4px;
-  cursor: pointer;
-  box-shadow: 0 2px 0 #583318;
-  transition: transform 0.1s ease, background 0.15s ease;
-}
-
-#quick-nav button:hover {
-  background: #ffe199;
-  transform: translateY(-1px);
-}
-
-/* Container Map Rasio 16:9 */
-#game-container {
-  width: 100vw;
-  height: 56.25vw;
-  max-width: 177.78vh;
-  max-height: 100vh;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
-  background: #000;
-}
-
-#map {
-  width: 100%;
-  height: 100%;
-  background-image: url('assets/map.jpeg');
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-  position: relative;
-}
-
-/* Karakter */
-#player {
-  position: absolute;
-  width: 4%;
-  aspect-ratio: 3 / 4;
-  top: 52%;
-  left: 28%;
-  transform: translate(-50%, -50%);
-  background-image: url('assets/character.png');
-  background-size: 200% 200%;
-  background-repeat: no-repeat;
-  image-rendering: pixelated;
-  z-index: 10;
-  pointer-events: none;
-}
-
-/* 4 Arah Sprite (Grid 2x2) */
-#player.front { background-position: 0% 0%; }
-#player.back  { background-position: 100% 0%; }
-#player.left  { background-position: 0% 100%; }
-#player.right { background-position: 100% 100%; }
-
-/* Efek Mantul Pas Jalan */
-#player.walking {
-  animation: walkBounce 0.25s infinite alternate ease-in-out;
-}
-
-@keyframes walkBounce {
-  from { transform: translate(-50%, -50%); }
-  to   { transform: translate(-50%, -58%); }
-}
-
-/* Zona Interaksi */
-.interactable-zone {
-  position: absolute;
-  cursor: pointer;
-  z-index: 5;
-  border-radius: 8px;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
-}
-
-.interactable-zone:hover,
-.interactable-zone.active {
-  background: rgba(255, 232, 140, 0.22);
-  box-shadow: 0 0 0 2px rgba(255, 224, 115, 0.85);
-}
-
-.interactable-zone .prompt {
-  display: none;
-  position: absolute;
-  top: -42px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(43, 27, 23, 0.95);
-  color: #fff9e6;
-  border: 2px solid #e19d3c;
-  padding: 4px 10px;
-  font-size: 11px;
-  font-weight: 600;
-  border-radius: 4px;
-  white-space: nowrap;
-  text-align: center;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-  pointer-events: none;
-  z-index: 20;
-}
-
-.interactable-zone:hover .prompt,
-.interactable-zone.active .prompt {
-  display: block;
-}
-
-/* Posisi Gedung & Patung (Sesuai Map 16:9) */
-.zone-about    { top: 12%; left: 8%;  width: 16%; height: 24%; }
-.zone-project1 { top: 8%;  left: 34%; width: 13%; height: 30%; }
-.zone-project2 { top: 10%; left: 55%; width: 14%; height: 24%; }
-.zone-project3 { top: 10%; left: 73%; width: 20%; height: 25%; }
-
-.zone-statue-1 { top: 47%; left: 37%; width: 5%; height: 12%; }
-.zone-statue-2 { top: 47%; left: 44%; width: 5%; height: 12%; }
-.zone-statue-3 { top: 47%; left: 51%; width: 5%; height: 12%; }
-.zone-statue-4 { top: 47%; left: 57%; width: 5%; height: 12%; }
-
-.zone-activity { top: 58%; left: 10%; width: 16%; height: 23%; }
-.zone-contact  { top: 57%; left: 69%; width: 10%; height: 22%; }
-
-/* Petunjuk Kontrol */
-#controls-hint {
-  position: fixed;
-  bottom: 14px;
-  left: 16px;
-  background: rgba(28, 20, 16, 0.85);
-  color: #f7e6c4;
-  padding: 8px 14px;
-  border-radius: 6px;
-  font-size: 12px;
-  border: 2px solid #8a5629;
-  pointer-events: none;
-  z-index: 40;
-}
-
-/* Popup Modal */
-#modal {
+/* ==========================================
+   INTRO ALA MARVEL STUDIOS
+   ========================================== */
+#marvel-intro {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
+  background: #0b0000;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 16px;
-  z-index: 100;
+  z-index: 200;
+  overflow: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
 }
 
-#modal.hidden {
+#marvel-intro.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.marvel-bg-flip {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22vw;
+  font-weight: 900;
+  letter-spacing: -4px;
+  color: rgba(255, 255, 255, 0.14);
+  text-transform: uppercase;
+  transition: background 0.08s linear;
+}
+
+.marvel-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, transparent 20%, rgba(0, 0, 0, 0.9) 85%);
+  pointer-events: none;
+}
+
+.marvel-logo-wrap {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(1.28);
+  opacity: 0;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.45s ease;
+}
+
+.marvel-logo-wrap.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.marvel-logo-wrap.locked .marvel-main-text {
+  background: #e62429;
+  color: #ffffff;
+  padding: 6px 26px;
+  box-shadow: 0 0 40px rgba(230, 36, 41, 0.65);
+  border: none;
+}
+
+.marvel-main-text {
+  font-size: clamp(56px, 11vw, 128px);
+  font-weight: 900;
+  letter-spacing: -3px;
+  line-height: 0.92;
+  color: #ffffff;
+  border: 4px solid rgba(255, 255, 255, 0.85);
+  padding: 6px 22px;
+  text-transform: uppercase;
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.marvel-sub-text {
+  margin-top: 10px;
+  font-size: clamp(12px, 1.8vw, 18px);
+  font-weight: 600;
+  letter-spacing: 10px;
+  color: #ffdada;
+  text-indent: 10px;
+  opacity: 0;
+  transition: opacity 0.5s ease 0.2s;
+}
+
+.marvel-logo-wrap.locked .marvel-sub-text {
+  opacity: 1;
+}
+
+#skip-intro {
+  position: absolute;
+  bottom: 24px;
+  right: 28px;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* ==========================================
+   BACKGROUND & GELOMBANG ALA PS4
+   ========================================== */
+#ps4-bg {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #001c4d 0%, #003a96 55%, #001433 100%);
+  transition: background 0.6s ease;
+  z-index: -2;
+}
+
+.ps4-wave {
+  position: fixed;
+  width: 180vw;
+  height: 180vw;
+  border-radius: 42%;
+  background: rgba(255, 255, 255, 0.04);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.wave-1 {
+  top: -120vw;
+  left: -30vw;
+  animation: waveDrift 18s infinite linear;
+}
+
+.wave-2 {
+  bottom: -135vw;
+  right: -40vw;
+  background: rgba(0, 180, 255, 0.05);
+  animation: waveDrift 24s infinite linear reverse;
+}
+
+@keyframes waveDrift {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ==========================================
+   DASHBOARD UTAMA ALA PS4
+   ========================================== */
+#ps4-dashboard {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 42px;
+  transition: opacity 0.6s ease;
+}
+
+#ps4-dashboard.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ps4-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-badge {
+  background: rgba(255, 255, 255, 0.16);
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+.top-clock {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.top-nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.top-btn {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid transparent;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.top-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+/* Carousel Kotak-Kotak Horizontal */
+.ps4-carousel-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 36px 4px;
+}
+
+.ps4-carousel-wrapper::-webkit-scrollbar {
   display: none;
 }
 
-.modal-box {
-  background: #f7e6c4;
-  border: 6px solid #583318;
-  border-radius: 10px;
+.ps4-carousel {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-left: 8px;
+  padding-right: 40vw;
+}
+
+.ps4-tile {
+  flex: 0 0 190px;
+  height: 190px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 3px solid transparent;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ps4-tile .tile-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.ps4-tile .tile-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.ps4-tile.active {
+  transform: scale(1.18);
+  border-color: #ffffff;
+  box-shadow: 0 0 26px rgba(255, 255, 255, 0.55), 0 14px 30px rgba(0, 0, 0, 0.55);
+  z-index: 5;
+}
+
+/* Panel Detail Bawah */
+.ps4-detail-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 12px;
+}
+
+.detail-info h2 {
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+.detail-info p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 4px;
+}
+
+.ps4-start-btn {
+  background: #ffffff;
+  color: #001c4d;
+  border: none;
+  padding: 12px 38px;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.ps4-start-btn:hover {
+  transform: scale(1.05);
+  background: #e1f0ff;
+}
+
+.ps4-footer {
+  display: flex;
+  gap: 20px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Modal */
+#ps4-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 8, 22, 0.82);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  z-index: 300;
+}
+
+#ps4-modal.hidden {
+  display: none;
+}
+
+.ps4-modal-box {
+  background: #0a1f44;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 8px;
   width: 100%;
-  max-width: 580px;
+  max-width: 620px;
   max-height: 85vh;
   overflow-y: auto;
-  padding: 26px 24px 24px;
+  padding: 28px;
   position: relative;
-  box-shadow: inset 0 0 0 4px #c48743, 0 14px 32px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
 }
 
 #close-modal {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  background: #c84c32;
-  border: 3px solid #583318;
+  top: 14px;
+  right: 16px;
+  background: transparent;
+  border: none;
   color: #fff;
-  font-size: 18px;
-  font-weight: 700;
-  width: 34px;
-  height: 34px;
-  line-height: 1;
+  font-size: 26px;
   cursor: pointer;
-  border-radius: 6px;
+  opacity: 0.8;
 }
 
 #close-modal:hover {
-  background: #a93b24;
+  opacity: 1;
 }
 
-/* Isi Modal */
 #modal-content h2 {
-  font-size: 22px;
+  font-size: 24px;
+  font-weight: 400;
   margin-bottom: 12px;
-  padding-right: 36px;
-  color: #4a2711;
+  padding-right: 28px;
 }
 
 #modal-content p {
   font-size: 14px;
   line-height: 1.65;
-  margin-bottom: 12px;
-}
-
-.modal-media {
-  width: 100%;
-  max-height: 260px;
-  object-fit: cover;
-  border-radius: 6px;
-  border: 3px solid #583318;
+  color: rgba(255, 255, 255, 0.88);
   margin-bottom: 14px;
-  background: #2b1b17;
-  display: block;
 }
 
 .modal-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 16px;
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
 .modal-tags span {
-  background: #e5c896;
-  border: 1.5px solid #8a5629;
-  color: #3b2314;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 3px 9px;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 4px 10px;
   border-radius: 4px;
+  font-size: 12px;
 }
 
-.modal-list {
-  margin: 0 0 16px 18px;
-  font-size: 14px;
-  line-height: 1.65;
-}
-
-.modal-actions {
-  display: flex;
-  flex-wrap: wrap;
+.modal-chapters {
+  display: grid;
   gap: 10px;
-  margin-top: 8px;
+  margin-bottom: 18px;
+}
+
+.chapter-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.chapter-card h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.chapter-card p {
+  font-size: 13px;
+  margin-bottom: 0;
 }
 
 .modal-btn {
   display: inline-block;
-  padding: 9px 16px;
-  background: #583318;
-  color: #fff9e6;
+  background: #ffffff;
+  color: #001c4d;
   text-decoration: none;
+  padding: 9px 18px;
+  border-radius: 4px;
   font-size: 13px;
   font-weight: 700;
-  border-radius: 5px;
-  border: 2px solid #3b2314;
-  transition: background 0.15s ease;
+  margin-right: 8px;
+  margin-top: 4px;
 }
 
-.modal-btn:hover {
-  background: #784723;
-}
-
-.modal-btn.secondary {
-  background: #e5c896;
-  color: #3b2314;
-}
-
-.modal-btn.secondary:hover {
-  background: #d9b67a;
+/* Responsif HP */
+@media (max-width: 680px) {
+  #ps4-dashboard { padding: 18px 20px; }
+  .ps4-tile { flex: 0 0 145px; height: 145px; }
+  .detail-info h2 { font-size: 24px; }
+  .ps4-start-btn { width: 100%; }
 }
