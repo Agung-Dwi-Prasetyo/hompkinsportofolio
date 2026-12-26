@@ -18,11 +18,11 @@ const modalContent = document.getElementById('modal-content');
 const closeModalBtn = document.getElementById('close-modal');
 
 // ==========================================
-// DATA 7 KOTAK UTAMA ALA PS4
+// DATA KOTAK UTAMA ALA PS4
 // ==========================================
 const projects = [
   {
-    id: 'about',
+    id: 'about', cover: 'pras',
     tag: 'Profile',
     title: 'About Me',
     subtitle: 'Agung Dwi Prasetyo — Produksi Media, UI/UX & WebAR',
@@ -40,18 +40,16 @@ const projects = [
     screenBg: 'linear-gradient(135deg, #001c4d 0%, #00449e 60%, #001433 100%)',
     description: 'Platform profil & portofolio digital berbasis WebAR menggunakan A-Frame, MindAR, dan Supabase. Dilengkapi admin dashboard, pointer 3D interaktif, dan galeri karya yang bisa digeser langsung dari browser.',
     tags: ['A-Frame', 'MindAR', 'Supabase', 'JavaScript'],
-    link: 'https://link-kenal-lebih.com'
+    video: 'kenal-lebih.mp4', mark: 'KL'
   },
   {
-    id: 'lab-promed',
-    tag: 'Web Dev',
-    title: 'Lab Promed',
-    subtitle: 'Pengembangan Website & UI/UX Produksi Media',
-    tileBg: 'linear-gradient(135deg, #6a11cb, #2575fc)',
-    screenBg: 'linear-gradient(135deg, #1b0a3d 0%, #3b1c7a 60%, #0b041c 100%)',
-    description: 'Tulis ringkasan fitur utama, peran lo, dan hasil pengerjaan di project Lab Promed di sini.',
-    tags: ['HTML', 'CSS', 'JavaScript', 'UI/UX'],
-    link: 'https://link-lab-promed.com'
+    id: 'kala', tag: 'Web App', title: 'Kala Tenang', mark: '❧',
+    subtitle: 'Ruang refleksi dan latihan regulasi emosi',
+    description: 'Pilih suasana hati, tulis jurnal dengan panduan, atau ikuti latihan pernapasan dan Butterfly Hug. Kala Tenang bisa digunakan tanpa akun dan menyimpan catatan di perangkat pengguna.',
+    tags: ['Journaling', 'UI/UX', 'JavaScript'],
+    tileBg: 'linear-gradient(140deg,#6fb99a,#164b43)',
+    screenBg: 'linear-gradient(135deg,#092624,#185548,#041918)',
+    preview: true, cover: 'kala', link: 'https://kalatenang.vercel.app/'
   },
   {
     id: 'janji-esok',
@@ -62,25 +60,60 @@ const projects = [
     screenBg: 'linear-gradient(135deg, #042b27 0%, #0a5c53 60%, #021412 100%)',
     description: 'Program pengabdian masyarakat pendanaan Dikti yang lolos ke PIMNAS, mencakup buku panduan mitra ber-HKI, buku saku, lembar journaling, policy brief, dan website pendukung.',
     tags: ['PIMNAS', 'Website', 'Content Design'],
-    link: '#'
+    link: 'https://web-janji-esok-hari.vercel.app/index.html', cover: 'janji', preview: true
   },
   {
-    id: 'jeda-riuh',
-    tag: 'Fotografi',
-    title: 'Jeda di Tengah Riuh',
-    subtitle: 'Seri Street Documentary Glodok (15 Foto · 3 Babak)',
-    tileBg: 'linear-gradient(135deg, #d84315, #ff8f00)',
-    screenBg: 'linear-gradient(135deg, #2e1204 0%, #752f0c 60%, #170801 100%)',
-    description: 'Seri dokumenter jalanan di kawasan Glodok, Jakarta dalam 15 foto yang dibagi menjadi tiga babak cerita:',
-    chapters: [
-      { title: '1. Gerbang Kota', desc: 'Transisi dari hiruk-pikuk stasiun menuju lorong dan wajah awal kawasan Glodok.' },
-      { title: '2. Denyut & Luka', desc: 'Aktivitas pasar, pekerja, dan jejak sejarah bangunan tua yang bertahan di tengah kota.' },
-      { title: '3. Titik Tenang', desc: 'Momen jeda dan ruang sunyi yang tersisa di sela keramaian.' }
-    ],
-    tags: ['Street Photography', 'Fujifilm X-T20', 'Storytelling']
+    id: 'jeda-riuh', tag: 'Glodok', title: 'Jeda di Tengah Riuh', cover: 'glodok-09',
+    subtitle: 'Glodok, Jakarta · 15 foto dalam tiga babak',
+    description: 'Dari peron stasiun, langkah membawa kita melewati pasar dan deretan bangunan tua. Di balik gerbang kelenteng, riuh jalanan perlahan mereda.',
+    tags: ['Fotografi dokumenter', 'Fujifilm X-T20'],
+    tileBg: '#884115', screenBg: 'linear-gradient(135deg,#23160f,#753618,#1d0b06)',
+    series: [
+      ['01 · Gerbang Kota',
+        ['glodok-01','Dua penumpang di tepi peron'],
+        ['glodok-00','Seorang pemuda berkacamata menoleh ke kanan'],
+        ['glodok-13','Gedung tinggi terlihat dari celah dua bangunan']],
+      ['02 · Denyut & Luka',
+        ['glodok-14','Kerumunan pejalan kaki di antara lapak pasar'],
+        ['glodok-02','Kios dengan barang dagangan berwarna merah'],
+        ['glodok-10','Sudut bangunan tua dengan jendela gelap'],
+        ['glodok-11','Gulungan kawat di atas tembok'],
+        ['glodok-12','Bayangan jatuh melintasi dinding dan jendela berkisi']],
+      ['03 · Titik Tenang',
+        ['glodok-03','Gerbang kelenteng dengan dua lampion merah'],
+        ['glodok-08','Pintu masuk berbingkai aksara emas'],
+        ['glodok-07','Deretan altar di balik wadah dupa'],
+        ['glodok-06','Ukiran keemasan membingkai altar'],
+        ['glodok-05','Patung di antara ornamen merah dan emas'],
+        ['glodok-04','Detail patung dalam cahaya hangat'],
+        ['glodok-09','Siluet naga di bubungan atap saat matahari rendah']]
+    ]
   },
   {
-    id: 'activity',
+    id: 'foto', tag: 'Fotografi', title: 'Cerita dalam Foto', cover: '0-04',
+    subtitle: '18 foto pilihan dari 6 seri dokumenter',
+    tileBg: '#723a19', screenBg: 'linear-gradient(135deg,#221c1b,#62402b,#180f0a)',
+    description: 'Dari jalanan Jakarta sampai malam di Malioboro. Pilih foto untuk melihat bingkai utuhnya.',
+    tags: ['Dokumenter', 'Fotografi jalanan'],
+    series: [
+      ['Aksi CFD', ['0-04','Seruan lewat megafon'], ['0-17','Kerumunan di jalan raya'], ['0-06','Pesan di atas kain']],
+      ['Reformasi Polri', ['3-04','Barisan massa dan spanduk'], ['3-08','Potret peserta aksi'], ['3-10','Papan tuntutan di bawah pepohonan']],
+      ['Kelas Jurnalis Cilik', ['2-17','Kapal melintas di pelabuhan'], ['2-10','Belajar memotret bersama'], ['2-04','Siluet di tepi air saat senja']],
+      ['Rumcit', ['4-02','Relawan di depan kelas'], ['4-06','Tangan kecil menggambar di kertas'], ['4-35','Bermain bersama relawan']],
+      ['PIMNAS', ['1-42','Persiapan di dekat jendela'], ['1-26','Foto bersama di kampus'], ['1-35','Kontingen berjaket kuning']],
+      ['Study Tour', ['6-12','Stupa Borobudur'], ['7-26','Duduk di bangku kota'], ['7-42','Papan Jalan Malioboro di malam hari']]
+    ]
+  },
+  {
+    id: 'lab-promed', tag: 'Web Dev', title: 'Lab Promed', mark: '&lt;/&gt;',
+    subtitle: 'Pengembangan Website & UI/UX Produksi Media',
+    description: 'Proyek desain antarmuka dan pengembangan website untuk Lab Produksi Media.',
+    tags: ['HTML', 'CSS', 'JavaScript', 'UI/UX'],
+    tileBg: 'linear-gradient(135deg,#6a11cb,#2575fc)',
+    screenBg: 'linear-gradient(135deg,#1b0a3d,#3b1c7a,#0b041c)'
+  },
+  {
+    id: 'activity', cover: '1-35',
     tag: 'Experience',
     title: 'Aktivitas',
     subtitle: 'Organisasi, Lab & Kolaborasi',
@@ -90,19 +123,18 @@ const projects = [
     tags: ['BEM Vokasi UI', 'Lab POLAR', 'Graphic Design']
   },
   {
-    id: 'sosmed',
+    id: 'sosmed', mark: '@',
     tag: 'Connect',
     title: 'Sosmed & Kontak',
-    subtitle: 'GitHub, LinkedIn, Instagram & Email',
+    subtitle: 'GitHub, LinkedIn, dan Instagram',
     tileBg: 'linear-gradient(135deg, #37474f, #607d8b)',
     screenBg: 'linear-gradient(135deg, #10171b 0%, #263238 60%, #070a0c 100%)',
     description: 'Terhubung untuk diskusi project web, UI/UX, WebAR, desain grafis, atau kolaborasi kreatif lainnya.',
-    tags: ['GitHub', 'LinkedIn', 'Instagram', 'Email'],
+    tags: ['GitHub', 'LinkedIn', 'Instagram'],
     links: [
-      { label: 'GitHub ↗', url: 'https://github.com/username' },
-      { label: 'LinkedIn ↗', url: 'https://linkedin.com/in/username' },
-      { label: 'Instagram ↗', url: 'https://instagram.com/username' },
-      { label: 'Email ↗', url: 'mailto:emailkamu@gmail.com' }
+      { label: 'GitHub ↗', url: 'https://github.com/Agung-Dwi-Prasetyo' },
+      { label: 'LinkedIn ↗', url: 'https://linkedin.com/in/agung-prasetyoo' },
+      { label: 'Instagram ↗', url: 'https://instagram.com/agdpras' }
     ]
   }
 ];
@@ -129,6 +161,8 @@ function startMarvelIntro() {
   clearInterval(flipInterval);
 
   introClosed = false;
+  introScreen.inert = false;
+  dashboard.inert = true;
   introScreen.classList.remove('fade-out');
   dashboard.classList.add('hidden');
   marvelLogo.classList.remove('show', 'locked');
@@ -156,6 +190,8 @@ function startMarvelIntro() {
 function finishIntro() {
   if (introClosed) return;
   introClosed = true;
+  introScreen.inert = true;
+  dashboard.inert = false;
   clearTimeout(introTimer);
   clearInterval(flipInterval);
   if (introScreen) introScreen.classList.add('fade-out');
@@ -226,10 +262,11 @@ let activeIndex = 0;
 
 function renderTiles() {
   carousel.innerHTML = projects.map((p, idx) => `
-    <div class="ps4-tile ${idx === activeIndex ? 'active' : ''}" data-index="${idx}" style="background:${p.tileBg}">
+    <button type="button" class="ps4-tile ${idx === activeIndex ? 'active' : ''}" data-index="${idx}" style="background:${p.tileBg}">
+      ${p.mark ? `<span aria-hidden="true" class="mark">${p.mark}</span>` : `<img alt="" src="assets/${p.cover}.webp">`}
       <span class="tile-tag">${p.tag}</span>
       <span class="tile-title">${p.title}</span>
-    </div>
+    </button>
   `).join('');
 
   document.querySelectorAll('.ps4-tile').forEach((tile) => {
@@ -252,6 +289,7 @@ function setActiveIndex(idx) {
   const tiles = document.querySelectorAll('.ps4-tile');
   tiles.forEach((t, i) => t.classList.toggle('active', i === activeIndex));
 
+  if (document.activeElement.closest('.ps4-tile')) tiles[idx].focus({preventScroll:true});
   const current = projects[activeIndex];
   detailTitle.textContent = current.title;
   detailSubtitle.textContent = current.subtitle;
@@ -263,16 +301,18 @@ function setActiveIndex(idx) {
 function openProjectModal(project) {
   playSfx('select');
 
-  const chaptersHtml = project.chapters
-    ? `<div class="modal-chapters">
-        ${project.chapters.map((c) => `
-          <div class="chapter-card">
-            <h3>${c.title}</h3>
-            <p>${c.desc}</p>
-          </div>
-        `).join('')}
-      </div>`
-    : '';
+  let media = '';
+  if (project.video) {
+    media = `<video controls playsinline preload="none" poster="assets/kenal.webp" src="assets/${project.video}" aria-label="Tutorial admin Kenal Lebih"></video>
+      <p>Simulasi admin · 48 detik · Panduan teks tanpa suara</p>`;
+  } else if (project.series) {
+    media = project.series.map(([name, ...photos]) => `
+      <h3>${name}</h3><div class="photos ${project.id === 'jeda-riuh' ? 'story' : ''}">${photos.map(([file, alt]) =>
+        `<button type="button"><img loading="lazy" src="assets/${file}.webp" alt="${alt}"></button>`
+      ).join('')}</div>`).join('');
+  } else if (project.cover) {
+    media = `<img class="preview" src="assets/${project.cover}.webp" alt="${project.preview ? 'Tampilan ' + project.title : project.id === 'about' ? 'Agung Dwi Prasetyo' : 'Kontingen PIMNAS'}">`;
+  }
 
   let actionsHtml = '';
   if (project.links && project.links.length) {
@@ -286,17 +326,27 @@ function openProjectModal(project) {
   modalContent.innerHTML = `
     <h2>${project.title}</h2>
     <p>${project.description}</p>
-    ${chaptersHtml}
+    ${media}
     <div class="modal-tags">
       ${project.tags.map((t) => `<span>${t}</span>`).join('')}
     </div>
     <div>${actionsHtml}</div>
   `;
   modal.classList.remove('hidden');
+  dashboard.inert = true;
+  closeModalBtn.focus();
+  modalContent.parentElement.scrollTop = 0;
+  const photos = [...modalContent.querySelectorAll('.photos img')];
+  photos.forEach((img, index) => {
+    img.parentElement.onclick = () => showPhoto(photos, index);
+  });
 }
 
 function closeModal() {
+  modalContent.replaceChildren();
   modal.classList.add('hidden');
+  dashboard.inert = false;
+  carousel.children[activeIndex].focus({preventScroll: true});
 }
 
 btnStart.addEventListener('click', () => openProjectModal(projects[activeIndex]));
@@ -313,15 +363,38 @@ window.addEventListener('keydown', (e) => {
     finishIntro();
     return;
   }
+  if (viewer.open) {
+    if (e.key === 'ArrowLeft') viewer.querySelector('.prev').click();
+    if (e.key === 'ArrowRight') viewer.querySelector('.next').click();
+    return;
+  }
   if (!modal.classList.contains('hidden')) {
     if (e.key === 'Escape') closeModal();
     return;
   }
   if (e.key === 'ArrowRight') setActiveIndex(activeIndex + 1);
   if (e.key === 'ArrowLeft') setActiveIndex(activeIndex - 1);
-  if (e.key === 'Enter') openProjectModal(projects[activeIndex]);
+  if (e.key === 'Enter' && !e.target.closest('button')) { e.preventDefault(); openProjectModal(projects[activeIndex]); }
 });
 
+const viewer = document.querySelector('#viewer');
+function showPhoto(photos, index) {
+  function update(delta) {
+    index = (index + delta + photos.length) % photos.length;
+    const photo = photos[index];
+    const full = viewer.querySelector('img');
+    full.src = photo.src;
+    full.alt = photo.alt;
+    viewer.querySelector('figcaption').textContent = photo.alt;
+    const series = photo.closest('.photos').previousElementSibling.textContent;
+    viewer.querySelector('output').textContent = `${series} · ${index + 1} / ${photos.length}`;
+  }
+  viewer.querySelector('.prev').onclick = () => update(-1);
+  viewer.querySelector('.next').onclick = () => update(1);
+  viewer.querySelector('.exit').onclick = () => viewer.close();
+  update(0);
+  viewer.showModal();
+}
 renderTiles();
 setActiveIndex(0);
 startMarvelIntro();
