@@ -7,9 +7,6 @@ const replayIntroBtn = document.getElementById('btn-replay-intro');
 const dashboard = document.getElementById('ps4-dashboard');
 const ps4Bg = document.getElementById('ps4-bg');
 const carousel = document.getElementById('project-carousel');
-const detailTitle = document.getElementById('detail-title');
-const detailSubtitle = document.getElementById('detail-subtitle');
-const btnStart = document.getElementById('btn-start-project');
 const btnSfx = document.getElementById('btn-sfx');
 const clockEl = document.getElementById('ps4-clock');
 
@@ -24,11 +21,10 @@ const projects = [
   {
     id: 'about', cover: 'pras',
     tag: 'Profile',
-    title: 'About Me',
+    title: 'Jurnal Pras',
     subtitle: 'Agung Dwi Prasetyo — Produksi Media, UI/UX & WebAR',
-    tileBg: 'linear-gradient(135deg, #1d3557, #457b9d)',
     screenBg: 'linear-gradient(135deg, #091526 0%, #1d3557 60%, #050c17 100%)',
-    description: 'Mahasiswa Program Pendidikan Vokasi Universitas Indonesia, jurusan Produksi Media (SPICE Human-Computer Interaction). Fokus pada desain UI/UX, pengembangan web interaktif, WebAR, desain grafis, dan fotografi dokumenter.',
+    description: 'Aku Pras, mahasiswa Produksi Media di Vokasi UI, jalur SPICE Human-Computer Interaction. Di sini aku menyimpan cerita dari organisasi, proyek bareng tim, dan waktu yang kuhabiskan di balik kamera.',
     tags: ['UI/UX', 'WebAR', 'HTML / CSS / JS', 'Photography']
   },
   {
@@ -36,38 +32,35 @@ const projects = [
     tag: 'WebAR',
     title: 'Kenal Lebih',
     subtitle: 'Platform Profil Digital & Kartu Nama Interaktif Berbasis WebAR',
-    tileBg: 'linear-gradient(135deg, #0072ff, #00c6ff)',
     screenBg: 'linear-gradient(135deg, #001c4d 0%, #00449e 60%, #001433 100%)',
     description: 'Platform profil & portofolio digital berbasis WebAR menggunakan A-Frame, MindAR, dan Supabase. Dilengkapi admin dashboard, pointer 3D interaktif, dan galeri karya yang bisa digeser langsung dari browser.',
     tags: ['A-Frame', 'MindAR', 'Supabase', 'JavaScript'],
-    video: 'kenal-lebih.mp4', mark: 'KL'
+    video: 'kenal-lebih.mp4', cover: 'kenal', mark: 'KL'
   },
   {
-    id: 'kala', tag: 'Web App', title: 'Kala Tenang', mark: '❧',
+    id: 'kala', tag: 'Web App', title: 'Kala Tenang',
     subtitle: 'Ruang refleksi dan latihan regulasi emosi',
     description: 'Pilih suasana hati, tulis jurnal dengan panduan, atau ikuti latihan pernapasan dan Butterfly Hug. Kala Tenang bisa digunakan tanpa akun dan menyimpan catatan di perangkat pengguna.',
     tags: ['Journaling', 'UI/UX', 'JavaScript'],
-    tileBg: 'linear-gradient(140deg,#6fb99a,#164b43)',
     screenBg: 'linear-gradient(135deg,#092624,#185548,#041918)',
-    preview: true, cover: 'kala', link: 'https://kalatenang.vercel.app/'
+    video: 'kala-tenang.mp4', cover: 'kala', link: 'https://kalatenang.vercel.app/'
   },
   {
     id: 'janji-esok',
     tag: 'PKM-PM',
     title: 'Janji Esok Hari',
     subtitle: 'Program Kreativitas Mahasiswa — Lolos PIMNAS',
-    tileBg: 'linear-gradient(135deg, #009688, #26a69a)',
     screenBg: 'linear-gradient(135deg, #042b27 0%, #0a5c53 60%, #021412 100%)',
     description: 'Program pengabdian masyarakat pendanaan Dikti yang lolos ke PIMNAS, mencakup buku panduan mitra ber-HKI, buku saku, lembar journaling, policy brief, dan website pendukung.',
     tags: ['PIMNAS', 'Website', 'Content Design'],
-    link: 'https://web-janji-esok-hari.vercel.app/index.html', cover: 'janji', preview: true
+    link: 'https://web-janji-esok-hari.vercel.app/index.html', cover: 'janji', video: 'janji-esok-hari.mp4'
   },
   {
     id: 'jeda-riuh', tag: 'Glodok', title: 'Jeda di Tengah Riuh', cover: 'glodok-09',
     subtitle: 'Glodok, Jakarta · 15 foto dalam tiga babak',
     description: 'Dari peron stasiun, langkah membawa kita melewati pasar dan deretan bangunan tua. Di balik gerbang kelenteng, riuh jalanan perlahan mereda.',
     tags: ['Fotografi dokumenter', 'Fujifilm X-T20'],
-    tileBg: '#884115', screenBg: 'linear-gradient(135deg,#23160f,#753618,#1d0b06)',
+    screenBg: 'linear-gradient(135deg,#23160f,#753618,#1d0b06)',
     series: [
       ['01 · Gerbang Kota',
         ['glodok-01','Dua penumpang di tepi peron'],
@@ -92,7 +85,7 @@ const projects = [
   {
     id: 'foto', tag: 'Fotografi', title: 'Cerita dalam Foto', cover: '0-04',
     subtitle: '18 foto pilihan dari 6 seri dokumenter',
-    tileBg: '#723a19', screenBg: 'linear-gradient(135deg,#221c1b,#62402b,#180f0a)',
+    screenBg: 'linear-gradient(135deg,#221c1b,#62402b,#180f0a)',
     description: 'Dari jalanan Jakarta sampai malam di Malioboro. Pilih foto untuk melihat bingkai utuhnya.',
     tags: ['Dokumenter', 'Fotografi jalanan'],
     series: [
@@ -105,36 +98,24 @@ const projects = [
     ]
   },
   {
-    id: 'lab-promed', tag: 'Web Dev', title: 'Lab Promed', mark: '&lt;/&gt;',
+    id: 'lab-promed', tag: 'Web Dev', title: 'Lab Promed',
     subtitle: 'Pengembangan Website & UI/UX Produksi Media',
     description: 'Proyek desain antarmuka dan pengembangan website untuk Lab Produksi Media.',
     tags: ['HTML', 'CSS', 'JavaScript', 'UI/UX'],
-    tileBg: 'linear-gradient(135deg,#6a11cb,#2575fc)',
     screenBg: 'linear-gradient(135deg,#1b0a3d,#3b1c7a,#0b041c)'
-  },
-  {
-    id: 'activity', cover: '1-35',
-    tag: 'Experience',
-    title: 'Aktivitas',
-    subtitle: 'Organisasi, Lab & Kolaborasi',
-    tileBg: 'linear-gradient(135deg, #4e342e, #8d6e63)',
-    screenBg: 'linear-gradient(135deg, #211512 0%, #4e342e 60%, #120b09 100%)',
-    description: '• Departemen Kajian dan Aksi Strategis (KASTRAT) BEM Vokasi UI 2026<br>• Anggota Lab POLAR Universitas Indonesia<br>• Tim PKM-PM Janji Esok Hari (Lolos PIMNAS)<br>• Pengalaman magang Graphic Designer di PT Pilar Edukasi Utama',
-    tags: ['BEM Vokasi UI', 'Lab POLAR', 'Graphic Design']
   },
   {
     id: 'sosmed', mark: '@',
     tag: 'Connect',
     title: 'Sosmed & Kontak',
     subtitle: 'GitHub, LinkedIn, dan Instagram',
-    tileBg: 'linear-gradient(135deg, #37474f, #607d8b)',
     screenBg: 'linear-gradient(135deg, #10171b 0%, #263238 60%, #070a0c 100%)',
     description: 'Terhubung untuk diskusi project web, UI/UX, WebAR, desain grafis, atau kolaborasi kreatif lainnya.',
     tags: ['GitHub', 'LinkedIn', 'Instagram'],
     links: [
-      { label: 'GitHub ↗', url: 'https://github.com/Agung-Dwi-Prasetyo' },
-      { label: 'LinkedIn ↗', url: 'https://linkedin.com/in/agung-prasetyoo' },
-      { label: 'Instagram ↗', url: 'https://instagram.com/agdpras' }
+      { label: 'GitHub', url: 'https://github.com/Agung-Dwi-Prasetyo' },
+      { label: 'LinkedIn', url: 'https://linkedin.com/in/agung-prasetyoo' },
+      { label: 'Instagram', url: 'https://instagram.com/agdpras' }
     ]
   }
 ];
@@ -190,6 +171,7 @@ function startMarvelIntro() {
 function finishIntro() {
   if (introClosed) return;
   introClosed = true;
+  try { sessionStorage.setItem('intro','seen'); } catch { /* Private browsing */ }
   introScreen.inert = true;
   dashboard.inert = false;
   clearTimeout(introTimer);
@@ -209,7 +191,7 @@ const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let audioCtx = null;
 
 function playSfx(type) {
-  if (!sfxEnabled) return;
+  if (!sfxEnabled || !AudioCtx) return;
   if (!audioCtx) audioCtx = new AudioCtx();
   if (audioCtx.state === 'suspended') audioCtx.resume();
 
@@ -240,7 +222,7 @@ function playSfx(type) {
 
 btnSfx.addEventListener('click', () => {
   sfxEnabled = !sfxEnabled;
-  btnSfx.textContent = sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+  btnSfx.textContent = sfxEnabled ? 'SFX ON' : 'SFX OFF';
 });
 
 // ==========================================
@@ -256,62 +238,90 @@ updateClock();
 setInterval(updateClock, 10000);
 
 // ==========================================
-// RENDER & NAVIGASI CAROUSEL PS4
-// ==========================================
+// Jurnal dan catatan foto
+const journal = [
+  ['KASTRAT · BEM Vokasi UI 2026','Membaca isu dari dekat','Aku bergabung dengan Departemen Kajian dan Aksi Strategis BEM Vokasi UI pada 2026. Di luar kegiatan kampus, aku juga merekam cara orang menyuarakan pendapat di jalan. Dalam foto CFD ini, aku memilih mendekat ke tulisan tangan di atas kain.','0-06','Tulisan tangan pada kain saat aksi CFD','foto','Lihat seri dokumenter'],
+  ['Lab POLAR · Universitas Indonesia','Di balik layar','Aku juga jadi anggota Lab POLAR UI. Saat merancang antarmuka, aku mencoba melihatnya dari sisi pengunjung baru. Begitu halaman terbuka, apa yang pertama kali terlihat? Ke mana mereka akan mengetuk?',null,null,'kenal-lebih','Lihat eksperimen WebAR'],
+  ['PKM-PM · PIMNAS','Janji Esok Hari','Bersama tim Janji Esok Hari, aku ikut dalam program pengabdian masyarakat yang lolos ke PIMNAS. Di balik foto bersama ini ada buku panduan, lembar jurnal, dan website yang merangkum perjalanan program kami.','1-35','Foto bersama kontingen PIMNAS','janji-esok','Jelajahi Janji Esok Hari'],
+  ['Magang · PT Pilar Edukasi Utama','Ruang kerja desain','Saat magang sebagai desainer grafis, aku berhadapan dengan pilihan yang juga kutemui waktu membuat website. Mana yang harus terlihat dulu, seberapa besar judulnya, dan di mana mata bisa beristirahat?',null,null,null,null],
+  ['Fotografi · Glodok','Mencari jeda','Di Glodok, aku membawa kamera dari peron sampai ke kelenteng. Dari lima belas bingkai, aku memilih siluet naga di ujung atap untuk menutup cerita.','glodok-09','Cahaya di tepi atap kelenteng','jeda-riuh','Baca Jeda di Tengah Riuh']
+];
+const notes = {
+  'Aksi CFD':'Satu orang mengangkat megafon, lalu bingkai melebar ke kerumunan. Dari dekat, suara itu bisa dibaca pada kain yang dipenuhi tulisan tangan.',
+  'Reformasi Polri':'Di antara spanduk dan barisan massa, kamera berhenti pada satu wajah. Sesudahnya, papan tuntutan membawa kita kembali ke alasan orang-orang berkumpul.',
+  'Kelas Jurnalis Cilik':'Kapal melintasi pelabuhan. Di darat, tangan-tangan kecil belajar mengarahkan kamera. Saat cahaya turun, orang-orang di tepi air tinggal siluet.',
+  'Rumcit':'Kelas dimulai dari depan ruangan. Di atas meja, garis demi garis memenuhi kertas, lalu permainan mempertemukan anak-anak dan relawan.',
+  'PIMNAS':'Dari meja di dekat jendela ke halaman kampus, jarak kamera perlahan menjauh. Satu orang yang bersiap berganti dengan satu barisan jaket kuning.',
+  'Study Tour':'Perjalanan ini kuingat lewat tiga tempat berhenti. Di antara stupa Borobudur dan papan Malioboro yang menyala, ada satu bangku untuk duduk sebentar.',
+  '01 · Gerbang Kota':'Dari peron, pandangan berpindah ke wajah seorang pejalan lalu naik ke sepotong langit di antara gedung.',
+  '02 · Denyut & Luka':'Selepas kios yang penuh warna, jalan memperlihatkan sisi lain Glodok. Jendela gelap, kawat, dan dinding tua masih menyimpan jejak waktu.',
+  '03 · Titik Tenang':'Melewati gerbang, mata mulai menangkap detail kecil pada altar. Di luar, cahaya terakhir tersangkut di ujung atap.'
+};
+const about = document.getElementById('about');
+const works = projects.slice(1,-1);
+let visible = works;
 let activeIndex = 0;
-
+let returnTo;
+const icons = {
+  'kenal-lebih':'<span class="kl">KL</span>',
+  'kala':'<svg viewBox="0 0 160 100" width="134" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M80 84Q16 85 10 28Q74 25 80 84Q145 85 150 28Q85 25 80 84M80 84Q41 44 80 4Q119 44 80 84Z"/><path d="M27 91H133M46 98H114"/></g></svg>',
+  'lab-promed':'<span class="code">&lt;/&gt;</span>'
+};
 function renderTiles() {
-  carousel.innerHTML = projects.map((p, idx) => `
-    <button type="button" class="ps4-tile ${idx === activeIndex ? 'active' : ''}" data-index="${idx}" style="background:${p.tileBg}">
-      ${p.mark ? `<span aria-hidden="true" class="mark">${p.mark}</span>` : `<img alt="" src="assets/${p.cover}.webp">`}
-      <span class="tile-tag">${p.tag}</span>
-      <span class="tile-title">${p.title}</span>
-    </button>
-  `).join('');
-
-  document.querySelectorAll('.ps4-tile').forEach((tile) => {
-    tile.addEventListener('click', () => {
-      const idx = Number(tile.dataset.index);
-      if (idx === activeIndex) {
-        openProjectModal(projects[idx]);
-      } else {
-        setActiveIndex(idx);
-      }
-    });
+  carousel.innerHTML = visible.map((item, i) => `
+    <button class="tile ${item.id}" data-index="${i}">
+      <span class="art" aria-hidden="true">${icons[item.id] || `<img alt="" src="assets/${item.id === 'janji-esok' ? 'space' : item.cover}.webp">`}</span>
+      <span class="kind">${item.video ? '<i class="play-icon"></i> '+(item.id==='kenal-lebih'?'0:48':'0:40') : item.series ? (item.id==='foto'?'18':'15')+' FOTO' : 'UI/UX'}</span>
+      <span class="label"><small>${item.series ? 'Fotografi' : item.tag}</small>${item.title}</span>
+      <span class="open" aria-hidden="true"><i class="arrow"></i></span>
+    </button>`).join('');
+  document.getElementById('total').textContent = '0'+visible.length+' KARYA';
+  [...carousel.children].forEach((tile,i) => {
+    tile.onfocus = () => setActiveIndex(i);
+    tile.onpointerenter = e => { if(e.pointerType==='mouse' && !carousel.contains(document.activeElement)) setActiveIndex(i); };
+    tile.onclick = () => openProjectModal(visible[i],tile);
   });
+  setActiveIndex(0);
 }
-
-function setActiveIndex(idx) {
-  if (idx < 0 || idx >= projects.length) return;
-  activeIndex = idx;
+function setActiveIndex(i) {
+  if (!visible[i]) return;
+  activeIndex = i;
+  [...carousel.children].forEach((tile,j)=>tile.classList.toggle('active',i===j));
+  ps4Bg.style.background = visible[i].screenBg;
+}
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',x===btn));
+  visible = works.filter(w=>btn.dataset.filter==='all'||(w.series?'photo':'web')===btn.dataset.filter);
+  renderTiles();
   playSfx('move');
+});
+about.onclick = () => openProjectModal(projects[0],about);
+const contact = document.querySelector('[data-modal]');
+contact.onclick = () => openProjectModal(projects.at(-1),contact);
 
-  const tiles = document.querySelectorAll('.ps4-tile');
-  tiles.forEach((t, i) => t.classList.toggle('active', i === activeIndex));
-
-  if (document.activeElement.closest('.ps4-tile')) tiles[idx].focus({preventScroll:true});
-  const current = projects[activeIndex];
-  detailTitle.textContent = current.title;
-  detailSubtitle.textContent = current.subtitle;
-  ps4Bg.style.background = current.screenBg;
-
-  tiles[activeIndex].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-}
-
-function openProjectModal(project) {
+function openProjectModal(project, trigger) {
+  if (trigger) returnTo = trigger;
+  modal.classList.toggle('journal',project.id==='about');
   playSfx('select');
 
   let media = '';
-  if (project.video) {
-    media = `<video controls playsinline preload="none" poster="assets/kenal.webp" src="assets/${project.video}" aria-label="Tutorial admin Kenal Lebih"></video>
-      <p>Simulasi admin · 48 detik · Panduan teks tanpa suara</p>`;
+  if (project.id==='about') {
+    media = journal.map(([where,title,story,pic,alt,target,label],i)=>`
+      <article class="entry">
+        <small>0${i+1} &nbsp; / &nbsp; ${where}</small>
+        <h3>${title}</h3><p>${story}</p>
+        ${pic?`<img src="assets/${pic}.webp" alt="${alt}" loading="lazy">`:''}
+        ${target?`<button class="related" data-target="${target}">${label}</button>`:''}
+      </article>`).join('');
+  } else if (project.video) {
+    media = `<video controls playsinline preload="none" poster="assets/${project.cover}.webp" src="assets/${project.video}" aria-label="Tutorial ${project.title}"></video>
+      <p>${project.id==='kenal-lebih'?'Simulasi admin · 48':'Tur website · 40'} detik · Panduan teks tanpa suara</p>`;
   } else if (project.series) {
     media = project.series.map(([name, ...photos]) => `
-      <h3>${name}</h3><div class="photos ${project.id === 'jeda-riuh' ? 'story' : ''}">${photos.map(([file, alt]) =>
+      <h3>${name}</h3><p>${notes[name]}</p>
+      <div data-series="${name}" class="photos ${project.id === 'jeda-riuh' ? 'story' : ''}">${photos.map(([file, alt]) =>
         `<button type="button"><img loading="lazy" src="assets/${file}.webp" alt="${alt}"></button>`
       ).join('')}</div>`).join('');
-  } else if (project.cover) {
-    media = `<img class="preview" src="assets/${project.cover}.webp" alt="${project.preview ? 'Tampilan ' + project.title : project.id === 'about' ? 'Agung Dwi Prasetyo' : 'Kontingen PIMNAS'}">`;
   }
 
   let actionsHtml = '';
@@ -320,11 +330,11 @@ function openProjectModal(project) {
       .map((l) => `<a class="modal-btn" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`)
       .join('');
   } else if (project.link && project.link !== '#') {
-    actionsHtml = `<a class="modal-btn" href="${project.link}" target="_blank" rel="noopener">Kunjungi Project ↗</a>`;
+    actionsHtml = `<a class="modal-btn" href="${project.link}" target="_blank" rel="noopener">Kunjungi Project</a>`;
   }
 
   modalContent.innerHTML = `
-    <h2>${project.title}</h2>
+    <h2 id="project-heading">${project.title}</h2>
     <p>${project.description}</p>
     ${media}
     <div class="modal-tags">
@@ -332,6 +342,14 @@ function openProjectModal(project) {
     </div>
     <div>${actionsHtml}</div>
   `;
+  if (returnTo===about && project.id!=='about') {
+    const back=document.createElement('button');
+    back.className='related';
+    back.textContent='← Kembali ke jurnal';
+    back.onclick=()=>about.onclick();
+    modalContent.prepend(back);
+  }
+  modalContent.querySelectorAll('[data-target]').forEach(btn=>btn.onclick=()=>openProjectModal(works.find(w=>w.id===btn.dataset.target)));
   modal.classList.remove('hidden');
   dashboard.inert = true;
   closeModalBtn.focus();
@@ -346,20 +364,16 @@ function closeModal() {
   modalContent.replaceChildren();
   modal.classList.add('hidden');
   dashboard.inert = false;
-  carousel.children[activeIndex].focus({preventScroll: true});
+  returnTo?.focus({preventScroll:true});
 }
 
-btnStart.addEventListener('click', () => openProjectModal(projects[activeIndex]));
 closeModalBtn.addEventListener('click', closeModal);
 modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
-
-document.querySelectorAll('.top-btn[data-modal="contact"]').forEach((btn) => {
-  btn.addEventListener('click', () => openProjectModal(projects[projects.length - 1]));
-});
 
 // Keyboard Arrow Keys + Enter + Esc
 window.addEventListener('keydown', (e) => {
   if (!introClosed) {
+    e.preventDefault();
     finishIntro();
     return;
   }
@@ -372,9 +386,17 @@ window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeModal();
     return;
   }
-  if (e.key === 'ArrowRight') setActiveIndex(activeIndex + 1);
-  if (e.key === 'ArrowLeft') setActiveIndex(activeIndex - 1);
-  if (e.key === 'Enter' && !e.target.closest('button')) { e.preventDefault(); openProjectModal(projects[activeIndex]); }
+  const cols=getComputedStyle(carousel).gridTemplateColumns.split(' ').length;
+  const change={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[e.key];
+  if(change){
+    e.preventDefault();
+    const tile=carousel.children[activeIndex+change];
+    if(tile){tile.focus();playSfx('move');}
+  }
+  if(e.key==='Enter' && !e.target.closest('button')){
+    e.preventDefault();
+    carousel.children[activeIndex].click();
+  }
 });
 
 const viewer = document.querySelector('#viewer');
@@ -386,7 +408,7 @@ function showPhoto(photos, index) {
     full.src = photo.src;
     full.alt = photo.alt;
     viewer.querySelector('figcaption').textContent = photo.alt;
-    const series = photo.closest('.photos').previousElementSibling.textContent;
+    const series = photo.closest('.photos').dataset.series;
     viewer.querySelector('output').textContent = `${series} · ${index + 1} / ${photos.length}`;
   }
   viewer.querySelector('.prev').onclick = () => update(-1);
@@ -396,5 +418,7 @@ function showPhoto(photos, index) {
   viewer.showModal();
 }
 renderTiles();
-setActiveIndex(0);
-startMarvelIntro();
+let viewed = false;
+try { viewed = !!sessionStorage.getItem('intro'); } catch { /* Storage disabled */ }
+if (matchMedia('(prefers-reduced-motion: reduce)').matches || viewed) finishIntro();
+else startMarvelIntro();

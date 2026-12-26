@@ -159,184 +159,6 @@ body {
   to   { transform: rotate(360deg); }
 }
 
-/* ==========================================
-   DASHBOARD UTAMA ALA PS4
-   ========================================== */
-#ps4-dashboard {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 24px 42px;
-  transition: opacity 0.6s ease;
-}
-
-#ps4-dashboard.hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.ps4-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.top-left {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.user-badge {
-  background: rgba(255, 255, 255, 0.16);
-  padding: 5px 14px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 600;
-  backdrop-filter: blur(6px);
-}
-
-.top-clock {
-  font-size: 15px;
-  font-weight: 300;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.top-nav {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.top-btn {
-  background: transparent;
-  color: rgba(255, 255, 255, 0.85);
-  border: 1.5px solid transparent;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 13px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.top-btn:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.14);
-  border-color: rgba(255, 255, 255, 0.55);
-}
-
-/* Carousel Kotak-Kotak Horizontal */
-.ps4-carousel-wrapper {
-  width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: 36px 4px;
-}
-
-.ps4-carousel-wrapper::-webkit-scrollbar {
-  display: none;
-}
-
-.ps4-carousel {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding-left: 8px;
-  padding-right: 40vw;
-}
-
-.ps4-tile {
-  flex: 0 0 190px;
-  height: 190px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 3px solid transparent;
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 16px;
-  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.ps4-tile .tile-tag {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  background: rgba(0, 0, 0, 0.45);
-  padding: 3px 8px;
-  border-radius: 3px;
-}
-
-.ps4-tile .tile-title {
-  font-size: 16px;
-  font-weight: 600;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
-}
-
-.ps4-tile.active {
-  transform: scale(1.18);
-  border-color: #ffffff;
-  box-shadow: 0 0 26px rgba(255, 255, 255, 0.55), 0 14px 30px rgba(0, 0, 0, 0.55);
-  z-index: 5;
-}
-
-/* Panel Detail Bawah */
-.ps4-detail-panel {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding-bottom: 12px;
-}
-
-.detail-info h2 {
-  font-size: 32px;
-  font-weight: 300;
-  letter-spacing: 0.5px;
-}
-
-.detail-info p {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.8);
-  margin-top: 4px;
-}
-
-.ps4-start-btn {
-  background: #ffffff;
-  color: #001c4d;
-  border: none;
-  padding: 12px 38px;
-  border-radius: 4px;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  transition: transform 0.15s ease, background 0.15s ease;
-}
-
-.ps4-start-btn:hover {
-  transform: scale(1.05);
-  background: #e1f0ff;
-}
-
-.ps4-footer {
-  display: flex;
-  gap: 20px;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.65);
-}
-
 /* Modal */
 #ps4-modal {
   position: fixed;
@@ -411,30 +233,6 @@ body {
   font-size: 12px;
 }
 
-.modal-chapters {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-.chapter-card {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 6px;
-  padding: 12px 14px;
-}
-
-.chapter-card h3 {
-  font-size: 14px;
-  margin-bottom: 4px;
-  color: #fff;
-}
-
-.chapter-card p {
-  font-size: 13px;
-  margin-bottom: 0;
-}
-
 .modal-btn {
   display: inline-block;
   background: #ffffff;
@@ -448,24 +246,6 @@ body {
   margin-top: 4px;
 }
 
-/* Responsif HP */
-@media (max-width: 680px) {
-  #ps4-dashboard { padding: 18px 20px; }
-  .ps4-tile { flex: 0 0 145px; height: 145px; }
-  .detail-info h2 { font-size: 24px; }
-  .ps4-start-btn { width: 100%; }
-}
-/* Sampul dan media proyek */
-.ps4-carousel { padding-left: 22px; }
-.ps4-tile { text-align:left; color:white; isolation:isolate; }
-.ps4-tile img, .ps4-tile::before, .mark {
-  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2;
-}
-.ps4-tile::before {
-  content:""; z-index:-1; background:linear-gradient(#0003,transparent 42%,#030816e6);
-}
-.mark { display:grid; place-items:center; font:bold 58px Georgia,serif; letter-spacing:-3px; }
-.tile-tag { background:#06122acf !important; }
 .ps4-modal-box { max-width:880px; scrollbar-width:thin; }
 #close-modal { position:sticky; top:0; float:right; background:#05122a; width:36px; height:36px; border-radius:50%; z-index:1; }
 .preview,video { display:block; width:100%; max-height:58vh; object-fit:contain; background:#04132b; margin:0 auto 16px; border-radius:8px; }
@@ -496,3 +276,106 @@ video { aspect-ratio:16/9; }
 .story button:first-child img { aspect-ratio:2.25; }
 #viewer figcaption { text-align:center; margin:6px auto 12px; max-width:88vw; font-size:14px; }
 #viewer img { height:70dvh; display:block; }
+
+/* Dashboard */
+body {background:#070e20}
+button {color:inherit; font:inherit; background:none; border:0; cursor:pointer}
+button:focus-visible,a:focus-visible {outline:3px solid #7de8ff;outline-offset:3px}
+#ps4-bg {opacity:.33}
+.ps4-wave {opacity:.36}
+#ps4-dashboard {background:linear-gradient(140deg,#060c1da8,#080f21ca 73%);overflow:auto}
+#ps4-dashboard.hidden {opacity:0}
+.shell {width:min(1120px,90%);margin:auto;padding:22px 0 18px}
+.bar,.bar nav,.bio,.filters,footer {display:flex;align-items:center}
+.bar {justify-content:space-between;padding-bottom:16px;border-bottom:1px solid #ffffff24}
+.wordmark {font-size:24px;letter-spacing:-1.5px;font-weight:900;font-style:italic}
+.wordmark span,.bio small {color:#86ebd7}
+.bar nav {gap:22px;font-size:13px}
+.bar button:hover,.related:hover {text-decoration:underline}
+time {font-variant-numeric:tabular-nums;border-left:1px solid #ffffff40;padding-left:20px}
+.bio {gap:24px;margin:clamp(24px,5vh,54px) 0}
+.bio img {width:clamp(92px,9vw,116px);aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #121d34,0 0 0 5px #ffffff57}
+small {font:600 11px/1.5 'Segoe UI',Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+h1 {font-size:clamp(28px,3.6vw,52px);letter-spacing:-.05em;margin:3px 0 6px}
+.bio p {font-size:15px;color:#c2cce0;line-height:1.45}
+.journal-btn {display:flex;align-items:center;gap:18px;margin-left:auto;padding:13px 19px;border-radius:30px;background:#e6fffa;color:#0b1a29;font-size:14px;font-weight:600}
+.journal-btn:hover {background:#86ebd7}
+.filters {gap:6px;margin-bottom:18px}
+.filters button {border:1px solid #ffffff24;color:#ccd5ea;padding:8px 16px;border-radius:24px;font-size:13px}
+.filters [aria-pressed=true] {color:white;border-color:#a2fff388;background:#8ed8ff20}
+#total {margin-left:auto;color:#a7b9d4}
+#project-carousel {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tile {position:relative;isolation:isolate;overflow:hidden;height:clamp(166px,24vh,236px);border-radius:17px;text-align:left;box-shadow:0 0 0 1px #ffffff2e;transition:box-shadow .2s,transform .2s}
+.tile.active,.tile:focus-visible {box-shadow:0 0 0 3px #0a1226,0 0 0 5px #95e9df}
+.tile:hover {transform:translateY(-3px)}
+.art,.art img,.tile:before {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art {display:grid;place-items:center;z-index:-2;padding-bottom:28px}
+.tile:before {content:"";background:linear-gradient(0deg,#040917f5,transparent 64%);z-index:-1}
+.kind {position:absolute;top:14px;right:14px;font-size:10px;letter-spacing:1px;font-weight:600;background:#051023a6;padding:6px 9px;border-radius:20px}
+.label {display:grid;gap:4px;position:absolute;bottom:17px;left:19px;font-size:22px;font-weight:600;letter-spacing:-.6px}
+.label small {font-size:10px;color:#d3def2}
+.open {position:absolute;right:20px;bottom:19px;font-size:20px}
+.kenal-lebih .art {background:repeating-radial-gradient(ellipse at 10% 140%,transparent 0 14px,#ffffff20 15px,transparent 16px),linear-gradient(125deg,#0a328d,#327cff 57%,#83c5ff)}
+.kl {font:bold 48px Arial;letter-spacing:-5px;transform:rotate(-9deg);padding:7px 18px 8px 13px;border-radius:14px;background:linear-gradient(140deg,#836bff,#411db3);box-shadow:6px 9px #11105f}
+.kala .art {background:radial-gradient(ellipse at 50% 0%,#95ceae,#398574 55%,#10504f);color:#f6ffde}
+.lab-promed .art {background:repeating-linear-gradient(30deg,#ffffff16 0 1px,transparent 1px 28px),repeating-linear-gradient(-30deg,#ffffff16 0 1px,transparent 1px 28px),linear-gradient(140deg,#3a1881,#a279ff)}
+.code {font:bold 57px monospace;letter-spacing:-6px;color:#fff;text-shadow:4px 6px #482798}
+.foto img {object-position:50% 28%}
+footer {gap:24px;color:#9eacc4;font-size:12px;margin-top:24px}
+#modal-content h3 {margin:22px 0 6px;font-size:21px}
+#modal-content h2 {font-size:31px;font-weight:650;letter-spacing:-1px}
+.ps4-modal-box {background:#101d34;border-radius:18px;border:1px solid #ffffff33;overscroll-behavior:contain}
+#close-modal {right:0;opacity:1;box-shadow:0 0 0 1px #ffffff2a}
+#modal-content p {font-size:16px;color:#cbd7ea}
+.journal .ps4-modal-box {background:linear-gradient(#f7f4e9ed,#f7f4e9ed),repeating-linear-gradient(transparent 0 30px,#749bbb 30px 31px),#fff;color:#1d332e;max-width:760px;padding:40px 64px}
+.journal #modal-content h2,.entry h3 {font:italic 700 36px Georgia,serif;letter-spacing:-.5px}
+.journal #modal-content p {color:#394941;line-height:1.75}
+.entry {border-top:1px solid #234e4238;padding:26px 0}
+.entry small,.related {color:#126450}
+.entry img {width:100%;max-height:350px;object-fit:cover;border:7px solid white;box-shadow:0 2px 8px #2f311e26;margin:6px 0 16px;transform:rotate(-.65deg)}
+.entry:nth-child(even) img {transform:rotate(.65deg)}
+#modal-content .entry h3 {font-size:28px;margin:6px 0 12px}
+.journal .modal-tags span {background:#15372d12}
+.related {font-size:14px;font-weight:650}
+#modal-content>.related {margin-bottom:20px;color:#93f5d6}
+@media(max-width:920px){
+ #project-carousel {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bio {display:grid;grid-template-columns:auto 1fr;gap:12px 20px}
+ .bio img {grid-row:1/3}
+ .journal-btn {margin:0;justify-self:start;padding:9px 15px}
+}
+@media(max-width:600px){
+ .shell {width:92%;padding-top:16px}
+ .bar nav {gap:13px;font-size:12px}
+ time,footer,.open {display:none}
+ .bio {margin:26px 0;gap:16px 12px}
+ .bio img {width:65px;grid-row:auto}
+ .bio small {font-size:8px;letter-spacing:.5px}
+ h1 {font-size:clamp(20px,6vw,30px)}
+ .bio p {font-size:12px}
+ .journal-btn {grid-column:1/-1;width:100%;justify-content:center;font-size:13px}
+ .filters button {font-size:12px;padding:8px 11px}
+ #total {font-size:9px;letter-spacing:1px}
+ #project-carousel {gap:12px}
+ .tile {height:clamp(137px,38vw,184px);border-radius:12px}
+ .label {font-size:clamp(14px,4vw,19px);left:11px;bottom:12px;right:6px;gap:1px;letter-spacing:-.4px}
+ .label small,.kind {font-size:9px}
+ .kind {top:7px;right:8px;padding:4px 7px}
+ .kl {font-size:31px;letter-spacing:-3px;padding:6px 12px 6px 9px}
+ .code {font-size:36px}
+ .art svg {width:82px}
+ .journal .ps4-modal-box {padding:20px}
+ #modal-content h2 {font-size:25px}
+ #modal-content p {font-size:14px}
+ #viewer div {gap:6px}
+ #viewer output {font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.arrow { display:inline-block; width:.7em; height:.7em; position:relative; border-top:2px solid; border-right:2px solid }
+.arrow::after { content:""; position:absolute; top:-1px; right:-1px; width:135%; height:2px; background:currentColor; transform-origin: right center; transform:rotate(-45deg) }
+.play-icon {display:inline-block; width:0; height:0; border:4px solid transparent; border-left:7px solid white}
+#viewer button {display:grid;place-items:center}
+#viewer .prev,#viewer .next {font-size:0}
+#viewer .prev:before,#viewer .next:before {content:"";width:9px;height:9px;border-top:2px solid white;border-right:2px solid white;transform:rotate(45deg)}
+#viewer .prev:before {transform:rotate(-135deg)}
