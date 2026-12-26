@@ -242,9 +242,13 @@ setInterval(updateClock, 10000);
 const journal = [
   ['KASTRAT · BEM Vokasi UI 2026','Membaca isu dari dekat','Aku bergabung dengan Departemen Kajian dan Aksi Strategis BEM Vokasi UI pada 2026. Di luar kegiatan kampus, aku juga merekam cara orang menyuarakan pendapat di jalan. Dalam foto CFD ini, aku memilih mendekat ke tulisan tangan di atas kain.','0-06','Tulisan tangan pada kain saat aksi CFD','foto','Lihat seri dokumenter'],
   ['Lab POLAR · Universitas Indonesia','Di balik layar','Aku juga jadi anggota Lab POLAR UI. Saat merancang antarmuka, aku mencoba melihatnya dari sisi pengunjung baru. Begitu halaman terbuka, apa yang pertama kali terlihat? Ke mana mereka akan mengetuk?',null,null,'kenal-lebih','Lihat eksperimen WebAR'],
-  ['PKM-PM · PIMNAS','Janji Esok Hari','Bersama tim Janji Esok Hari, aku ikut dalam program pengabdian masyarakat yang lolos ke PIMNAS. Di balik foto bersama ini ada buku panduan, lembar jurnal, dan website yang merangkum perjalanan program kami.','1-35','Foto bersama kontingen PIMNAS','janji-esok','Jelajahi Janji Esok Hari'],
+  ['PKM-PM · PIMNAS','Janji Esok Hari','Bersama tim Janji Esok Hari, aku ikut dalam program pengabdian masyarakat yang lolos ke PIMNAS. Di balik dua foto ini ada buku panduan, lembar jurnal, dan website yang merangkum perjalanan program kami.',null,null,'janji-esok','Jelajahi Janji Esok Hari'],
   ['Magang · PT Pilar Edukasi Utama','Ruang kerja desain','Saat magang sebagai desainer grafis, aku berhadapan dengan pilihan yang juga kutemui waktu membuat website. Mana yang harus terlihat dulu, seberapa besar judulnya, dan di mana mata bisa beristirahat?',null,null,null,null],
   ['Fotografi · Glodok','Mencari jeda','Di Glodok, aku membawa kamera dari peron sampai ke kelenteng. Dari lima belas bingkai, aku memilih siluet naga di ujung atap untuk menutup cerita.','glodok-09','Cahaya di tepi atap kelenteng','jeda-riuh','Baca Jeda di Tengah Riuh']
+];
+const teamPhotos = [
+  ['tim-janji-studio','Potret studio lima anggota tim Janji Esok Hari'],
+  ['tim-janji-luar','Tim Janji Esok Hari berfoto bersama di depan gedung']
 ];
 const notes = {
   'Aksi CFD':'Satu orang mengangkat megafon, lalu bingkai melebar ke kerumunan. Dari dekat, suara itu bisa dibaca pada kain yang dipenuhi tulisan tangan.',
@@ -311,6 +315,9 @@ function openProjectModal(project, trigger) {
         <small>0${i+1} &nbsp; / &nbsp; ${where}</small>
         <h3>${title}</h3><p>${story}</p>
         ${pic?`<img src="assets/${pic}.webp" alt="${alt}" loading="lazy">`:''}
+        ${target==='janji-esok' ? `<div class="photos team" data-series="Janji Esok Hari">
+          ${teamPhotos.map(([file, caption]) => `<button type="button"><img src="assets/${file}.webp" alt="${caption}" loading="lazy"></button>`).join('')}
+        </div>` : ''}
         ${target?`<button class="related" data-target="${target}">${label}</button>`:''}
       </article>`).join('');
   } else if (project.video) {

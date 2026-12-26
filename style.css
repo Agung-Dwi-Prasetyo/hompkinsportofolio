@@ -379,3 +379,9 @@ footer {gap:24px;color:#9eacc4;font-size:12px;margin-top:24px}
 #viewer .prev,#viewer .next {font-size:0}
 #viewer .prev:before,#viewer .next:before {content:"";width:9px;height:9px;border-top:2px solid white;border-right:2px solid white;transform:rotate(45deg)}
 #viewer .prev:before {transform:rotate(-135deg)}
+.entry .team { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:22px 0; }
+.entry .team button { overflow:visible; transform:rotate(-1.5deg); }
+.entry .team button+button { transform:rotate(1.5deg); }
+.entry .team img { margin:0; max-height:none; aspect-ratio:4/5; transform:none; }
+.entry .team button:hover img {transform:scale(1.025)}
+@media(max-width:600px){.entry .team img{border-width:3px}}
